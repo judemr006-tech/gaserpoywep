@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111"><title>Gaserpoywep — Game Marketplace</title>
+<style>
+:root{--gold:#d8ad52;--dark:#101010;--panel:#191919;--muted:#a7a7a7;--line:#303030}
+*{box-sizing:border-box}body{margin:0;background:#101010;color:#f7f4ed;font:15px/1.5 system-ui,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:14px 0}
+.brand{font-size:23px;font-weight:850;letter-spacing:.3px}.brand span{color:var(--gold)}.tag{color:var(--muted);font-size:12px}
+.btn{border:0;border-radius:10px;background:var(--gold);color:#17130a;padding:11px 17px;font-weight:750}.btn.alt{background:transparent;color:var(--gold);border:1px solid #80652e}.btn:disabled{opacity:.45;cursor:not-allowed}
+main{padding:28px 0}.hero{padding:34px 0 24px}.eyebrow{color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.08;margin:10px 0}h2{font-size:24px;margin:0 0 15px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.game-icon{height:94px;border-radius:12px;background:linear-gradient(135deg,#3c301b,#171717);display:grid;place-items:center;font-size:38px;margin-bottom:14px}
+.game-title{font-size:17px;font-weight:750}.price{color:var(--gold);font-weight:700;margin:7px 0 13px}.section{margin:28px 0}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.nav button{background:#202020;border:1px solid var(--line);color:#eee;border-radius:9px;padding:9px 13px}.nav button.active{border-color:var(--gold);color:var(--gold)}
+form{display:grid;gap:12px;max-width:480px}.field{display:grid;gap:5px}label{font-size:13px;color:#d2d2d2}input,select{width:100%;background:#101010;border:1px solid #3b3b3b;color:white;border-radius:9px;padding:12px}input:focus,select:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+.auth{max-width:550px;margin:35px auto}.auth h2{margin-bottom:4px}.inline{display:flex;align-items:center;gap:8px}.inline input{width:auto}.hidden{display:none!important}.notice{border:1px solid #5e4b26;background:#241e12;color:#e9d6a7;border-radius:10px;padding:12px;font-size:13px;margin:12px 0}
+.balance{font-size:30px;color:var(--gold);font-weight:800}.small{font-size:12px;color:var(--muted)}.foot{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:12px;margin-top:35px}
+@media(max-width:560px){.wrap{padding:15px}.hero{padding-top:24px}header{align-items:flex-start}.brand{font-size:20px}.grid{grid-template-columns:1fr 1fr}.card{padding:12px}.game-icon{height:75px}}
+</style></head>
+<body><div class="wrap">
+<header><div><div class="brand">Gaserpoy<span>wep</span></div><div class="tag" data-en="Global game top-ups & wallet" data-so="Adeegga ciyaaraha iyo wallet caalami ah">Global game top-ups & wallet</div></div>
+<div class="inline"><select id="lang" aria-label="Language"><option value="en">English</option><option value="so">Somali</option></select><button class="btn alt" id="accountBtn">Log in</button></div></header>
+<main>
+<section id="auth" class="auth panel">
+<div class="eyebrow">Gaserpoywep</div><h2 id="authTitle">Welcome back</h2><p class="muted" id="authSub">Log in to continue to your account.</p>
+<div class="nav"><button id="loginTab" class="active">Log in</button><button id="registerTab">Create account</button></div>
+<form id="loginForm"><div class="field"><label>Email</label><input type="email" placeholder="you@example.com" required></div><div class="field"><label>Password</label><input type="password" placeholder="Password" required></div><button class="btn">Log in</button></form>
+<form id="registerForm" class="hidden"><div class="field"><label>Your name</label><input required placeholder="Your full name"></div>
+<div class="field"><label>Phone number</label><div class="inline"><select style="max-width:125px" id="dial"><option>+252</option><option>+254</option><option>+1</option><option>+44</option><option>+971</option><option>+966</option><option>+91</option></select><input type="tel" required placeholder="Phone number"></div></div>
+<div class="field"><label>Country</label><select id="country" required><option value="">Select country</option></select></div>
+<div class="field"><label>Email address</label><input type="email" required placeholder="you@example.com"></div>
+<div class="field"><label>Password</label><input type="password" minlength="8" required placeholder="At least 8 characters"></div>
+<label class="inline"><input type="checkbox" required> I agree to the Terms & Conditions</label>
+<button class="btn">Continue</button></form>
+<div class="notice">Demo only: account creation and email verification are not connected to a secure server yet.</div>
+</section>
+<section id="dashboard" class="hidden">
+<div class="hero"><div class="eyebrow">Welcome to Gaserpoywep</div><h1>Level up your game.</h1><p class="muted">Buy game credits and manage your wallet in one place.</p></div>
+<div class="panel"><div class="small">Wallet balance (demo)</div><div class="balance">$0.00</div><div class="small">Your real balance will appear after secure wallet setup.</div></div>
+<div class="nav" id="mainNav"><button class="active" data-page="home">Home</button><button data-page="games">Games Buying</button><button data-page="deposit">Deposit</button><button data-page="withdraw">Withdraw</button></div>
+<div id="homePage"><div class="section"><h2>Popular games</h2><div class="grid" id="homeGames"></div></div></div>
+<div id="gamesPage" class="hidden"><div class="section"><h2>Games Buying</h2><div class="grid" id="allGames"></div></div></div>
+<div id="depositPage" class="hidden"><div class="panel"><h2>Deposit funds</h2><form class="moneyForm"><div class="field"><label>Amount (USD)</label><input type="number" min="1" step=".01" required placeholder="10.00"></div><div class="field"><label>Payment method</label><select required><option value="">Choose method</option><option>EVC Plus</option><option>E-Dahab</option><option>Zaad</option><option>Sahal</option><option>International bank card</option><option>Other supported provider</option></select></div><button class="btn">Continue</button></form><div class="notice">Payments are not active yet. Mobile-money and card payments need approved merchant accounts and provider API integration.</div></div></div>
+<div id="withdrawPage" class="hidden"><div class="panel"><h2>Withdraw funds</h2><form class="moneyForm"><div class="field"><label>Amount (USD)</label><input type="number" min="1" step=".01" required placeholder="10.00"></div><div class="field"><label>Withdrawal method</label><select required><option value="">Choose method</option><option>EVC Plus</option><option>E-Dahab</option><option>Zaad</option><option>Sahal</option><option>International bank transfer</option></select></div><div class="field"><label>Account / phone number</label><input required placeholder="Enter receiving details"></div><button class="btn">Request withdrawal</button></form><div class="notice">Withdrawals are disabled until secure wallet, identity checks and payment-provider approval are configured.</div></div></div>
+</section>
+</main><footer class="foot">© Gaserpoywep · English / Somali · Responsive preview for mobile, tablet and desktop. No admin dashboard included.</footer></div>
+<script>
+const countries=["Somalia","Kenya","Ethiopia","Djibouti","United States","United Kingdom","United Arab Emirates","Saudi Arabia","India","Pakistan","Turkey","Canada","Germany","France","South Africa","Nigeria","Egypt","Qatar","Other"];
+const country=document.getElementById('country');countries.forEach(c=>{let o=document.createElement('option');o.textContent=c;country.appendChild(o)});
+const games=[["OneState RP","🪙","OneState coins"],["Five City Mobile","🏙️","Five City coins"],["Football","⚽","Football coins"],["Free Fire","🔥","Diamonds & top-ups"],["PUBG Mobile","🎯","UC top-ups"]];
+function cards(target){document.getElementById(target).innerHTML=games.map(g=>`<article class="card"><div class="game-icon">${g[1]}</div><div class="game-title">${g[0]}</div><div class="muted">${g[2]}</div><div class="price">Pricing coming soon</div><button class="btn alt" onclick="alert('Game top-ups are not connected yet. Supplier integration is required.')">View options</button></article>`).join('')}
+cards('homeGames');cards('allGames');
+const loginTab=document.getElementById('loginTab'),registerTab=document.getElementById('registerTab');
+function authMode(reg){document.getElementById('loginForm').classList.toggle('hidden',reg);document.getElementById('registerForm').classList.toggle('hidden',!reg);loginTab.classList.toggle('active',!reg);registerTab.classList.toggle('active',reg);document.getElementById('authTitle').textContent=reg?'Create your account':'Welcome back';document.getElementById('authSub').textContent=reg?'Register to get started.':'Log in to continue to your account.'}
+loginTab.onclick=()=>authMode(false);registerTab.onclick=()=>authMode(true);
+document.getElementById('accountBtn').onclick=()=>{document.getElementById('auth').classList.remove('hidden');document.getElementById('dashboard').classList.add('hidden');window.scrollTo(0,0)};
+document.getElementById('loginForm').onsubmit=e=>{e.preventDefault();document.getElementById('auth').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');document.getElementById('accountBtn').textContent='Account'};
+document.getElementById('registerForm').onsubmit=e=>{e.preventDefault();alert('Preview only: connect an authentication service to send a real email verification link.');};
+document.querySelectorAll('.moneyForm').forEach(f=>f.onsubmit=e=>{e.preventDefault();alert('Demo preview only — no payment or withdrawal has been made.');});
+document.querySelectorAll('#mainNav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#mainNav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');['home','games','deposit','withdraw'].forEach(p=>document.getElementById(p+'Page').classList.toggle('hidden',p!==b.dataset.page))});
+document.getElementById('lang').onchange=e=>{const so=e.target.value==='so';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[so?'so':'en']);};
+</script></body></html>
